@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>紅羽チャット</title>
+
+<style>
+
+body{
+font-family:sans-serif;
+background:linear-gradient(#ffd6e7,#ffffff);
+text-align:center;
+}
+
+#game{
+width:700px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+#character{
+height:300px;
+margin-bottom:10px;
+}
+
+#chat{
+height:300px;
+overflow-y:auto;
+border:1px solid #ccc;
+padding:10px;
+text-align:left;
+margin-bottom:10px;
+}
+
+.user{color:blue}
+.kureha{color:#d63384}
+
+input{
+padding:8px;
+width:60%;
+}
+
+button{
+padding:8px 15px;
+border:none;
+background:#ff6fa0;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+#love{
+margin-bottom:10px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+<h1>紅羽チャット</h1>
+
+<div id="love">好感度: 0</div>
+
+<img id="character">
+
+<br>
+<input type="file" id="imgUpload">
+
+<div id="chat"></div>
+
+<input id="playerText" placeholder="紅羽に話しかける">
+<button onclick="send()">送信</button>
+
+</div>
+
+<script>
+
+let love = 0;
+
+const chat=document.getElementById("chat");
+
+document.getElementById("imgUpload").addEventListener("change",function(e){
+
+let file=e.target.files[0];
+let reader=new FileReader();
+
+reader.onload=function(){
+document.getElementById("character").src=reader.result;
+}
+
+reader.readAsDataURL(file);
+
+});
+
+function addMessage(text,cls){
+
+let div=document.createElement("div");
+div.className=cls;
+div.innerText=text;
+
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+function random(arr){
+return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function kurehaReply(text){
+
+text=text.toLowerCase();
+
+if(text.includes("おはよう")){
+love++;
+return random([
+"おはよう！今日も会いに来てくれたんだね",
+"おはよ！朝から元気だね",
+"おはよう、君と話すと目が覚めるよ"
+]);
+}
+
+if(text.includes("好き")){
+love+=2;
+return random([
+"えっ…いきなり！？でも嬉しいかも…",
+"ば、ばか…そんなこと急に言わないでよ",
+"私も…ちょっとドキッとした"
+]);
+}
+
+if(text.includes("かわいい")){
+love+=2;
+return random([
+"もう、からかわないでよ…",
+"ほんとに？ちょっと照れる…",
+"そんなこと言われたら嬉しいじゃん"
+]);
+}
+
+if(text.includes("暇")){
+return random([
+"じゃあ私と話そうよ",
+"暇なら付き合ってよ",
+"ちょうど私も暇だったんだ"
+]);
+}
+
+if(text.includes("学校")){
+return random([
+"学校ってちょっと疲れるよね",
+"でも友達と話すのは楽しいよね",
+"君は学校好き？"
+]);
+}
+
+return random([
+"ふーん、そうなんだ",
+"もっと話してよ",
+"君と話すの楽しいかも",
+"それでそれで？",
+"へぇー、知らなかった"
+]);
+
+}
+
+function send(){
+
+let input=document.getElementById("playerText");
+let text=input.value;
+
+if(text==="") return;
+
+addMessage("あなた: "+text,"user");
+
+let reply=kurehaReply(text);
+
+setTimeout(()=>{
+
+addMessage("紅羽: "+reply,"kureha");
+
+document.getElementById("love").innerText="好感度: "+love;
+
+},500);
+
+input.value="";
+
+}
+
+</script>
+
+</body>
+</html>
